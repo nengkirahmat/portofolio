@@ -1,0 +1,396 @@
+@import 'tailwindcss';
+
+/* Font di-host sendiri (subset latin saja, cukup untuk Bahasa Indonesia). */
+@import '@fontsource/unbounded/latin-600.css';
+@import '@fontsource/figtree/latin-400.css';
+@import '@fontsource/figtree/latin-500.css';
+
+@theme {
+  --color-embun: #f2f6f1;
+  --color-lumut: #12372a;
+  --color-lumut-redup: #436156; /* 6,24:1 di atas embun */
+  --color-kaca: #4fb8a2;
+  --color-fajar: #ff8a3d;
+  --color-kabut: #c9d6d0;
+  --color-malam: #0b211b;
+  --color-embun-redup: #c4cbc6; /* 10,18:1 di atas malam */
+
+  --font-judul: 'Unbounded', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --font-isi: 'Figtree', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-embun);
+    color: var(--color-lumut);
+    font-family: var(--font-isi);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-weight: 400;
+    min-width: 320px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lumut);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  #kontak :focus-visible {
+    outline-color: var(--color-embun);
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer components {
+  .wadah {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wadah {
+      padding-inline: 2rem;
+    }
+  }
+
+  .lewati {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 10;
+    background: var(--color-lumut);
+    color: var(--color-embun);
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .lewati:focus {
+    top: 1rem;
+  }
+
+  /* Nama di hero sebagai elemen visual utama */
+  .nama {
+    font-family: var(--font-judul);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 12.5vw, 7.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--color-lumut);
+  }
+  @media (min-width: 768px) {
+    .nama-baris-2 {
+      padding-left: 1.15em;
+    }
+  }
+
+  .judul-bagian {
+    font-family: var(--font-judul);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4vw, 2.125rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-lumut);
+  }
+  .font-judul {
+    font-family: var(--font-judul);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .bagian {
+    border-top: 1px solid var(--color-kabut);
+    padding-block: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .bagian {
+      padding-block: 5rem;
+    }
+  }
+
+  .tombol-fajar,
+  .tombol-garis {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+  }
+  .tombol-fajar {
+    background: var(--color-fajar);
+    color: var(--color-malam);
+  }
+  .tombol-fajar:active {
+    background: #f27a2b;
+  }
+  .tombol-garis {
+    border: 2px solid var(--color-fajar);
+    color: var(--color-embun);
+  }
+
+  .tautan {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-kaca);
+    text-decoration-thickness: 2px;
+  }
+
+  /* ---------- Jaringan hero ---------- */
+  .denyut {
+    stroke-dasharray: 5 95;
+    stroke-dashoffset: 100;
+    animation: denyut 4.4s linear infinite;
+    opacity: 0.85;
+  }
+  @keyframes denyut {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .denyut {
+      animation: none;
+      display: none;
+    }
+  }
+
+  .simpul-tombol {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .simpul-tombol[data-pusat] {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+  .simpul-tombol[data-ponsel] {
+    border-radius: 12px;
+  }
+  .simpul-label {
+    position: absolute;
+    top: calc(100% + 0.15rem);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-lumut);
+    background: var(--color-embun);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-kabut);
+  }
+  .simpul-tombol[data-aktif] .simpul-label {
+    border-color: var(--color-fajar);
+    box-shadow: inset 0 -2px 0 var(--color-fajar);
+  }
+  @media (min-width: 768px) {
+    .simpul-label {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .teks-diagram summary {
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-lumut);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-kaca);
+    text-decoration-thickness: 2px;
+    width: fit-content;
+  }
+  .teks-diagram[open] {
+    border-left: 3px solid var(--color-kabut);
+    padding-left: 1rem;
+  }
+  .teks-diagram[open] summary {
+    margin-left: -1rem;
+    padding-left: 1rem;
+  }
+
+  /* ---------- Garis waktu ---------- */
+  .garis-waktu {
+    position: relative;
+  }
+  .garis-waktu-butir {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-left: 1.75rem;
+    padding-bottom: 3rem;
+  }
+  .garis-waktu-butir:last-child {
+    padding-bottom: 0;
+  }
+  .garis-waktu-butir::before {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    top: 0.5rem;
+    bottom: -0.5rem;
+    width: 2px;
+    background: var(--color-kabut);
+  }
+  .garis-waktu-butir:last-child::before {
+    bottom: auto;
+    height: 1rem;
+  }
+  .garis-waktu-butir::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 999px;
+    background: var(--color-embun);
+    border: 3px solid var(--color-kaca);
+  }
+  .garis-waktu-butir:first-child::after {
+    background: var(--color-kaca);
+  }
+  .garis-waktu-tahun {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--color-lumut);
+  }
+  @media (min-width: 768px) {
+    .garis-waktu-butir {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-left: 2.25rem;
+    }
+    .garis-waktu-tahun {
+      font-size: 1.75rem;
+    }
+  }
+  .poin > li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+  .poin > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 0.45rem;
+    height: 2px;
+    background: var(--color-kaca);
+  }
+
+  /* ---------- Sistem yang dibangun ---------- */
+  .daftar-sistem > li + li {
+    border-top: 1px solid var(--color-kabut);
+  }
+  .sistem-tombol {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 0.75rem 0.7rem 0.9rem;
+    min-height: 2.75rem;
+    color: var(--color-lumut);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+  }
+  .sistem-tombol[aria-pressed='true'] {
+    background: var(--color-lumut);
+    color: var(--color-embun);
+    border-left-color: var(--color-kaca);
+    font-weight: 500;
+  }
+  .panel-sistem {
+    border-top: 4px solid var(--color-lumut);
+    border-bottom: 1px solid var(--color-kabut);
+    padding: 1.5rem 0.25rem 1.75rem;
+  }
+  .panel-sistem--inline {
+    border-top-width: 0;
+    border-left: 3px solid var(--color-kaca);
+    border-bottom: 0;
+    padding: 1rem 0.75rem 1.25rem 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---------- Keahlian: lapisan seperti garis kontur ---------- */
+  .lapisan-baris {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--color-kabut);
+  }
+  .lapisan-baris:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  @media (min-width: 768px) {
+    .lapisan-baris {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: 2rem;
+      align-items: baseline;
+    }
+  }
+  .lapisan-isi {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+    row-gap: 0.35rem;
+  }
+  [data-tingkat='1'] .lapisan-isi {
+    font-family: var(--font-judul);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 3.4vw, 1.875rem);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--color-lumut);
+  }
+  [data-tingkat='1'] {
+    border-left: 4px solid var(--color-kaca);
+    padding-left: 1rem;
+  }
+  [data-tingkat='2'] .lapisan-isi {
+    font-size: 1.1875rem;
+    font-weight: 500;
+    color: var(--color-lumut);
+  }
+  [data-tingkat='3'] .lapisan-isi {
+    font-size: 1rem;
+    color: var(--color-lumut-redup);
+  }
+}
