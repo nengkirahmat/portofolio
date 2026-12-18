@@ -109,7 +109,7 @@
   .judul-bagian {
     font-family: var(--font-judul);
     font-weight: 600;
-    font-size: clamp(1.5rem, 4vw, 2.125rem);
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--color-lumut);

@@ -18,7 +18,7 @@ import { SistemDibangun } from './components/SistemDibangun'
 function Bagian({ id, judul, children }: { id: string; judul: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-judul`} className="bagian">
-      <div className="wadah grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
+      <div className="wadah grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
         <h2 id={`${id}-judul`} className="judul-bagian">
           {judul}
         </h2>
